@@ -14,6 +14,8 @@ static const GameVT FlxBlur_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,53 @@ static const GameVT FlxBlur_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef FlxBlur_gcRefs[] = {
+	{(uint16_t)offsetof(FlxBlur, _listeners), 1},
+	{(uint16_t)offsetof(FlxBlur, _dispatchTarget), 1},
+	{(uint16_t)offsetof(FlxBlur, name), 0},
+	{(uint16_t)offsetof(FlxBlur, _mask), 0},
+	{(uint16_t)offsetof(FlxBlur, _maskOwner), 0},
+	{(uint16_t)offsetof(FlxBlur, _parent), 0},
+	{(uint16_t)offsetof(FlxBlur, loadedBy), 0},
+	{(uint16_t)offsetof(FlxBlur, blendMode), 0},
+	{(uint16_t)offsetof(FlxBlur, filters), 0},
+	{(uint16_t)offsetof(FlxBlur, scrollRect), 0},
+	{(uint16_t)offsetof(FlxBlur, opaqueBackground), 1},
+	{(uint16_t)offsetof(FlxBlur, accessibilityProperties), 1},
+	{(uint16_t)offsetof(FlxBlur, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxBlur, _cacheBd), 0},
+	{(uint16_t)offsetof(FlxBlur, _cacheM), 0},
+	{(uint16_t)offsetof(FlxBlur, _ct), 0},
+	{(uint16_t)offsetof(FlxBlur, focusRect), 1},
+	{(uint16_t)offsetof(FlxBlur, contextMenu), 1},
+	{(uint16_t)offsetof(FlxBlur, _children), 0},
+	{(uint16_t)offsetof(FlxBlur, hitArea), 0},
+	{(uint16_t)offsetof(FlxBlur, soundTransform), 1},
+	{(uint16_t)offsetof(FlxBlur, _graphics), 0},
+	{(uint16_t)offsetof(FlxBlur, _state), 0},
+	{(uint16_t)offsetof(FlxBlur, _mouse), 0},
+	{(uint16_t)offsetof(FlxBlur, _iState), 0},
+	{(uint16_t)offsetof(FlxBlur, _requestedState), 0},
+	{(uint16_t)offsetof(FlxBlur, _focus), 0},
+	{(uint16_t)offsetof(FlxBlur, _soundTray), 0},
+	{(uint16_t)offsetof(FlxBlur, _soundTrayBars), 0},
+	{(uint16_t)offsetof(FlxBlur, _debugger), 0},
+	{(uint16_t)offsetof(FlxBlur, _replay), 0},
+	{(uint16_t)offsetof(FlxBlur, _replayCancelKeys), 0},
+	{(uint16_t)offsetof(FlxBlur, _replayCallback), 1},
+};
 const As3Class FlxBlur_class = {
 	"FlxBlur", &FlxGame_class, (void *(*)(void))FlxBlur_new,
 	.gvt = &FlxBlur_gvt,
+	.gcRefs = FlxBlur_gcRefs,
+	.gcRefCount = 33,
 };
 
 FlxBlur *FlxBlur_new(void)
 {
 	if (!FlxBlur_inited)
 		FlxBlur_static_init();
-	FlxBlur *self = as3_alloc_obj(sizeof *self);
+	FlxBlur *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &FlxBlur_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);
