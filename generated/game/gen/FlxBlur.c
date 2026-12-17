@@ -43,6 +43,7 @@ static const As3GcRef FlxBlur_gcRefs[] = {
 	{(uint16_t)offsetof(FlxBlur, opaqueBackground), 1},
 	{(uint16_t)offsetof(FlxBlur, accessibilityProperties), 1},
 	{(uint16_t)offsetof(FlxBlur, scale9Grid), 0},
+	{(uint16_t)offsetof(FlxBlur, _clipBd), 0},
 	{(uint16_t)offsetof(FlxBlur, _cacheBd), 0},
 	{(uint16_t)offsetof(FlxBlur, _ct), 0},
 	{(uint16_t)offsetof(FlxBlur, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class FlxBlur_class = {
 	"FlxBlur", &FlxGame_class, (void *(*)(void))FlxBlur_new,
 	.gvt = &FlxBlur_gvt,
 	.gcRefs = FlxBlur_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 FlxBlur *FlxBlur_new(void)
